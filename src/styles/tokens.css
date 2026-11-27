@@ -1,0 +1,10 @@
+:root {
+  --font-serif: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+  --font-sans: "Helvetica Neue", Arial, sans-serif;
+  --ink: #111217;
+  --cream: #f4f1ea;
+  --muted: rgba(244, 241, 234, .68);
+  --line: rgba(244, 241, 234, .22);
+  --display: clamp(4rem, 8vw, 9.5rem);
+  --gutter: clamp(1.25rem, 5vw, 6rem);
+}

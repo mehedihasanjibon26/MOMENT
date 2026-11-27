@@ -1,0 +1,545 @@
+﻿.journey { position: relative; height: calc(var(--journey-vh, 420) * 1vh); color: var(--text); background: #17171a; }
+.stage { --accent: #f4b783; --ambient: #ffc985; --text: #fff8eb; --overlay: .15; position: relative; height: 100vh; min-height: 620px; overflow: hidden; color: var(--text); isolation: isolate; }
+.backgrounds, .background, .atmosphere, .grain { position: absolute; inset: 0; }
+.background { z-index: -5; background-color: #24202a; background-size: cover; background-repeat: no-repeat; transform: scale(1.04); will-change: opacity, transform; }
+.atmosphere { z-index: -4; background: radial-gradient(circle at 69% 52%, color-mix(in srgb, var(--ambient) 34%, transparent), transparent 28%), linear-gradient(120deg, rgba(12, 12, 17, .66), rgba(12, 12, 17, var(--overlay)) 54%, rgba(12, 12, 17, .4)); pointer-events: none; transition: background .2s linear; }
+.grain { z-index: 5; opacity: .12; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E"); mix-blend-mode: overlay; }
+.header { position: absolute; inset: 0 var(--gutter) auto; height: 92px; display: flex; align-items: center; justify-content: space-between; z-index: 10; }
+.logo { font-size: .87rem; font-weight: 700; letter-spacing: .28em; }.logo span { margin-left: 3px; font-size: .45rem; vertical-align: top; opacity: .7; }
+.headerRight { display: flex; gap: clamp(1rem, 3vw, 3.5rem); align-items: center; font-size: .7rem; letter-spacing: .08em; }.headerRight a { opacity: .75; transition: opacity .25s; }.headerRight a:hover { opacity: 1; }
+.menuButton { display: grid; gap: 6px; background: none; border: 0; padding: 8px 0 8px 24px; cursor: pointer; }.menuButton i { display: block; width: 22px; height: 1px; background: currentColor; }
+.content { position: absolute; z-index: 8; left: var(--gutter); top: 50%; width: min(43vw, 600px); transform: translateY(-53%); }.contentMeta { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.8rem; }.line { width: 42px; height: 1px; background: var(--accent); opacity: .8; }.content h1 { font-size: var(--display); line-height: .83; max-width: 620px; text-wrap: balance; }.content p { max-width: 290px; margin: 2.1rem 0 2.5rem; font-size: clamp(.86rem, 1.1vw, 1rem); line-height: 1.65; color: color-mix(in srgb, var(--text) 74%, transparent); }.cta { display: inline-flex; align-items: center; gap: .7rem; padding: .9rem 0; border-bottom: 1px solid color-mix(in srgb, var(--accent) 65%, transparent); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; transition: gap .3s; }.cta:hover { gap: 1.1rem; }
+.watchArea { position: absolute; z-index: 7; inset: 0; display: grid; place-items: center; transform: translateX(16%); pointer-events: none; }.watchWrap { position: relative; width: clamp(250px, 28vw, 500px); aspect-ratio: 947 / 1661; display: grid; place-items: center; }.watchVideo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; z-index: 2; filter: drop-shadow(0 28px 38px rgba(0,0,0,.38)); }.watchPoster { position: relative; z-index: 2; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 28px 38px rgba(0,0,0,.38)); }.watchShadow { position: absolute; z-index: -2; width: 120%; height: 16%; left: -10%; bottom: -24%; border-radius: 50%; background: rgba(0,0,0,.45); filter: blur(18px); transform: rotate(8deg); }
+/* MOMENT HERO POLISH */
+
+.journey {
+    width: 100%;
+    max-width: 100%;
+}
+
+.stage {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Premium transparent navbar */
+
+.header {
+    top: 0;
+    left: var(--gutter);
+    right: var(--gutter);
+    height: 88px;
+    border-bottom: 1px solid
+        color-mix(in srgb, var(--text) 18%, transparent);
+    background: transparent;
+    z-index: 20;
+}
+
+.logo {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: .32em;
+}
+
+.headerRight {
+    display: flex;
+    align-items: center;
+    gap: clamp(24px, 3vw, 48px);
+    font-size: .85rem;
+    letter-spacing: .05em;
+}
+
+.headerRight a {
+    opacity: .85;
+    transition: opacity .25s ease;
+}
+
+.headerRight a:hover {
+    opacity: 1;
+}
+
+.menuButton {
+    padding: 12px;
+    background: transparent;
+    border: none;
+}
+
+/* Shift animated watch toward right */
+
+.watchArea {
+    inset: 0 0 0 48%;
+    transform: none;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+}
+
+.watchWrap {
+    width: clamp(250px, 28vw, 500px);
+}
+
+/* Remove unwanted interface elements */
+
+.timeNav,
+.bottomBar,
+.productTag {
+    display: none !important;
+}
+
+/* Keep editorial content balanced */
+
+.content {
+    left: var(--gutter);
+    width: min(46vw, 760px);
+}
+
+.content h1 {
+    line-height: .95;
+}
+
+/* Mobile layout */
+
+@media (max-width: 767px) {
+
+    .header {
+        height: 68px;
+    }
+
+    .logo {
+        font-size: .85rem;
+    }
+
+    .headerRight {
+        gap: 16px;
+        font-size: .7rem;
+    }
+
+    .content {
+        top: 15%;
+        left: 6%;
+        width: 88%;
+        transform: none;
+    }
+
+    .content h1 {
+        font-size: clamp(2.6rem, 9vw, 4.8rem);
+        line-height: 1;
+    }
+
+    .content p {
+        margin: 1rem 0;
+    }
+
+    .contentMeta {
+        margin-bottom: 1rem;
+    }
+
+    .watchArea {
+        inset: 49% 0 0;
+        transform: none;
+    }
+
+    .watchWrap {
+        width: min(56vw, 27vh, 300px);
+    }
+}
+
+
+
+/* MOMENT REFERENCE LAYOUT START */
+
+.stage {
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Softer cinematic background */
+
+.atmosphere {
+    background: linear-gradient(
+        90deg,
+        rgba(12, 12, 17, .28),
+        rgba(12, 12, 17, .06) 58%,
+        transparent
+    );
+}
+
+.grain {
+    opacity: .04;
+}
+
+/* Editorial content */
+
+.content {
+    left: var(--gutter);
+    top: 24%;
+    width: 36%;
+    transform: none;
+}
+
+.contentMeta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: .25em;
+}
+
+.line {
+    width: 28px;
+    background: currentColor;
+}
+
+.content h1 {
+    font-size: clamp(2.5rem, 4.8vw, 6rem);
+    line-height: 1.04;
+    letter-spacing: -.045em;
+    font-weight: 400;
+    text-wrap: initial;
+    max-width: none;
+}
+
+.content p {
+    max-width: 340px;
+    margin: 18px 0 28px;
+    font-size: clamp(.85rem, 1.05vw, 1.05rem);
+    line-height: 1.65;
+    color: var(--text);
+    opacity: .85;
+}
+
+/* Luxury outlined CTA */
+
+.cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    padding: 13px 20px;
+    border: 1px solid currentColor;
+    background: transparent;
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .09em;
+    transition: background .3s, color .3s;
+}
+
+.cta:hover {
+    gap: 28px;
+    background: var(--text);
+    color: #202126;
+}
+
+/* Large cinematic watch */
+
+.watchArea {
+    inset: 0 9% 0 42%;
+    transform: none;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+}
+
+.watchWrap {
+    width: min(62vw, 84vh, 1050px);
+    height: 125vh;
+    height: 125svh;
+    max-width: none;
+    aspect-ratio: auto;
+    transform: translateY(2%);
+}
+
+.watchVideo,
+.watchPoster {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 18px 24px rgba(0,0,0,.22));
+}
+
+.watchShadow,
+.productTag {
+    display: none;
+}
+
+/* Product feature strip */
+
+.featureStrip {
+    position: absolute;
+    bottom: 12%;
+    left: var(--gutter);
+    z-index: 8;
+    display: flex;
+    align-items: center;
+    color: var(--text);
+}
+
+.featureItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    padding: 0 clamp(15px, 1.5vw, 28px);
+    border-right: 1px solid
+        color-mix(in srgb, var(--text) 25%, transparent);
+}
+
+.featureItem:first-child {
+    padding-left: 0;
+}
+
+.featureItem:last-child {
+    border-right: none;
+}
+
+.featureItem span {
+    font-size: .59rem;
+    line-height: 1.5;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+/* Right-side scene navigation */
+
+.timeNav {
+    position: absolute;
+    right: 3%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 15;
+    display: flex !important;
+    align-items: stretch;
+    color: var(--text);
+}
+
+.timeItems {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.timeItem {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    opacity: .55;
+    transition: opacity .3s;
+}
+
+.timeItem:hover,
+.timeItem.active {
+    opacity: 1;
+}
+
+.timeItem b {
+    display: none;
+}
+
+.timeItem small {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: .85rem;
+    font-style: italic;
+    font-weight: 400;
+}
+
+.timeDot {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    background: transparent;
+}
+
+.active .timeDot {
+    background: currentColor;
+    box-shadow: 0 0 10px currentColor;
+}
+
+.progressRail {
+    position: absolute;
+    width: 1px;
+    left: 3.5px;
+    top: 5px;
+    bottom: 5px;
+    background: color-mix(
+        in srgb,
+        var(--text) 30%,
+        transparent
+    );
+}
+
+.progressRail span {
+    display: block;
+    width: 100%;
+    background: currentColor;
+    transition: height .4s ease;
+}
+
+/* Minimal bottom scroll indicator */
+
+.scrollCue {
+    position: absolute;
+    left: 50%;
+    bottom: 4%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    color: var(--text);
+    pointer-events: none;
+}
+
+.scrollCue span {
+    font-size: .6rem;
+    letter-spacing: .25em;
+}
+
+.scrollCue svg {
+    animation: scrollFloat 1.8s ease-in-out infinite;
+}
+
+@keyframes scrollFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scrollCue svg {
+        animation: none;
+    }
+}
+
+/* Mobile composition */
+
+@media (max-width: 767px) {
+    .content {
+        left: 6%;
+        top: 17%;
+        width: 88%;
+    }
+
+    .contentMeta {
+        gap: 7px;
+        margin-bottom: 12px;
+    }
+
+    .content h1 {
+        font-size: clamp(2.5rem, 9vw, 4rem);
+    }
+
+    .content p {
+        margin: 12px 0 16px;
+        font-size: .85rem;
+    }
+
+    .cta {
+        padding: 10px 14px;
+    }
+
+    .watchArea {
+        inset: 45% 0 7%;
+    }
+
+    .watchWrap {
+        width: 80vw;
+        height: 65svh;
+        transform: none;
+    }
+
+    .featureStrip,
+    .timeNav {
+        display: none !important;
+    }
+
+    .scrollCue {
+        bottom: 2%;
+    }
+}
+
+/* MOMENT REFERENCE LAYOUT END */
+
+
+/* WATCH POSITION START */
+
+@media (min-width: 768px) {
+
+    .watchArea {
+        position: absolute;
+        inset: 0;
+        transform: none;
+    }
+
+    .watchWrap {
+        position: absolute;
+        left: 68%;
+        top: 50%;
+        width: min(62vw, 84vh, 1050px);
+        height: 124svh;
+        transform: translate(-50%, -50%);
+        max-width: none;
+        aspect-ratio: auto;
+    }
+
+    .watchVideo,
+    .watchPoster {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+}
+
+/* WATCH POSITION END */
+
+
+
+
+/* JOURNEY HEIGHT FIX START */
+
+.journey {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+    width: 100%;
+    overflow: visible;
+}
+
+/* JOURNEY HEIGHT FIX END */
+
+
+/* HERO OVERLAP START */
+
+.journey {
+    position: relative;
+    z-index: 0;
+    height: auto !important;
+    min-height: 100svh;
+    overflow: visible !important;
+}
+
+.stage {
+    z-index: 1;
+}
+
+/* HERO OVERLAP END */
+

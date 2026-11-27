@@ -1,0 +1,1 @@
+export default function Loading() { return <main style={{ minHeight: "100vh", display: "grid", placeItems: "center", background: "#111217", color: "#f4f1ea", letterSpacing: ".2em", fontSize: ".7rem" }}>MOMENT</main>; }

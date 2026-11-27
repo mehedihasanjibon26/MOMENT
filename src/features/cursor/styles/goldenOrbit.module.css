@@ -1,0 +1,70 @@
+﻿.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483000;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .16s ease;
+    color: #f1d4a4;
+}
+.overlay[data-visible="true"] { opacity: 1; visibility: visible; }
+.anchor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    will-change: transform;
+    pointer-events: none;
+}
+.ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid #d4af79;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: transparent;
+    box-shadow: 0 0 9px #bd95542b, 0 0 2px #100b08;
+    transition: width .32s cubic-bezier(.16,1,.3,1), height .32s cubic-bezier(.16,1,.3,1), background .25s ease, transform .22s ease;
+}
+.dot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 5px;
+    height: 5px;
+    background: #f4d8a9;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 5px #d4af7970, 0 0 2px #100b08;
+}
+.watchLabel, .imageLabel {
+    display: none;
+    font: 500 9px/1 Arial, sans-serif;
+    letter-spacing: .05em;
+    text-shadow: 0 1px 4px #000;
+    white-space: nowrap;
+}
+.overlay[data-mode="link"] .ring {
+    width: 54px;
+    height: 54px;
+    background: #d4af791c;
+}
+.overlay[data-mode="watch"] .ring, .overlay[data-mode="image"] .ring {
+    width: 64px;
+    height: 64px;
+    background: #100b08a6;
+}
+.overlay[data-mode="watch"] .watchLabel, .overlay[data-mode="image"] .imageLabel { display: block; }
+.overlay[data-mode="watch"] .dot, .overlay[data-mode="image"] .dot { opacity: 0; }
+.overlay[data-pressed="true"] .ring { transform: translate(-50%, -50%) scale(.72); }
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+    .overlay { display: none; }
+}

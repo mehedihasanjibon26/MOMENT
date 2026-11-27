@@ -1,0 +1,33 @@
+node_modules
+.next
+out
+.DS_Store
+*.log
+.env*
+playwright-report
+test-results
+
+# Local backups
+*.bak
+*.bak.*
+*.ps1
+
+# Dependencies and build cache
+node_modules/
+.next/
+out/
+dist/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Temporary files
+*.log
+*.zip
+debug-code.txt
+source-code.txt
+
+
+*.tsbuildinfo
