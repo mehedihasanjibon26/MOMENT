@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
@@ -78,9 +78,7 @@ bg.forEach((layer, index) => { gsap.set(layer, { opacity: index === 0 ? 1 : 0, s
 
 
   const goTo = (index: number) => {
-    const trigger = ScrollTrigger.getAll().find(
-      (item) => item.trigger === root.current
-    );
+    const trigger = ScrollTrigger.getById("moment-hero-scenes");
     if (trigger) {
       window.scrollTo({
         top: trigger.start +
@@ -94,7 +92,7 @@ bg.forEach((layer, index) => { gsap.set(layer, { opacity: index === 0 ? 1 : 0, s
     <section ref={stage} className={styles.stage}>
       <div className={styles.backgrounds}>{scenes.map((scene) => <div key={scene.id} data-bg className={styles.background} style={{ backgroundImage: `url(${scene.background})`, backgroundPosition: scene.backgroundPosition }} />)}</div>
       <div className={styles.atmosphere} /><div className={styles.grain} />
-      <header className={styles.header}><a className={styles.logo} href="#top" aria-label="MOMENT home">MOMENT<span>Â®</span></a><div className={styles.headerRight}><a href="#story">The story</a><a href="#details">Details</a><button className={styles.menuButton} aria-label="Open menu"><i /><i /></button></div></header>
+      <header className={styles.header}><a className={styles.logo} href="#top" aria-label="MOMENT home">MOMENT<span>®</span></a><div className={styles.headerRight}><a href="#story">The story</a><a href="#details">Details</a><button className={styles.menuButton} aria-label="Open menu"><i /><i /></button></div></header>
       <div className={styles.content} ref={copy}><div className={styles.contentMeta}><span className="eyebrow">{scenes[active].label}</span><span className={styles.line} /></div><h1 data-title>{scenes[active].headline}</h1><p data-description>{scenes[active].description}</p><a className={styles.cta} href="#details">Discover the watch <ArrowUpRight size={15} strokeWidth={1.4} /></a></div>
       <div className={styles.watchArea}><WatchMedia /></div>
       <TimeNavigation

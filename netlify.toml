@@ -1,0 +1,6 @@
+[build]
+  command = "node scripts/verify-assets.mjs && npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"

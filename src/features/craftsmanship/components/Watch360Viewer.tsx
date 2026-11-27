@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import styles from "../styles/watch360.module.css";
@@ -31,6 +31,11 @@ export function Watch360Viewer({ onViewChange }: { onViewChange?: (view: number)
     if (!node || !surface) return;
     const ctx = surface.getContext("2d", { alpha: true });
     if (!ctx) return;
+    const compact = window.matchMedia("(pointer: coarse)").matches;
+    const maxCache = compact ? 24 : MAX_CACHE;
+    const ahead = compact ? 14 : 24;
+    const behind = compact ? 6 : 10;
+    const concurrency = compact ? 4 : CONCURRENCY;
     const cache = new Map<number, ImageBitmap>();
     const pending = new Set<number>();
     const retryAt = new Map<number, number>();
@@ -51,7 +56,7 @@ export function Watch360Viewer({ onViewChange }: { onViewChange?: (view: number)
 
     function load(index: number) {
       const i = wrap(index);
-      if (cache.has(i) || pending.has(i) || pending.size >= CONCURRENCY || (retryAt.get(i) ?? 0) > performance.now()) return;
+      if (cache.has(i) || pending.has(i) || pending.size >= concurrency || (retryAt.get(i) ?? 0) > performance.now()) return;
       pending.add(i);
       void fetch(url(i), { signal: abort.signal })
         .then(res => { if (!res.ok) throw new Error("Frame unavailable"); return res.blob(); })
@@ -66,10 +71,10 @@ export function Watch360Viewer({ onViewChange }: { onViewChange?: (view: number)
     }
 
     function trim(index: number) {
-      if (cache.size <= MAX_CACHE) return;
+      if (cache.size <= maxCache) return;
       const farthest = [...cache.keys()].sort((a, b) => frameDistance(b, index) - frameDistance(a, index));
       for (const key of farthest) {
-        if (cache.size <= MAX_CACHE) break;
+        if (cache.size <= maxCache) break;
         if (key === displayed) continue;
         cache.get(key)?.close();
         cache.delete(key);
@@ -96,9 +101,9 @@ export function Watch360Viewer({ onViewChange }: { onViewChange?: (view: number)
       const i = wrap(Math.round(current.current));
       load(i);
       if (manual) load(Math.round(target.current));
-      for (let offset = 1; offset <= 24; offset++) {
+      for (let offset = 1; offset <= ahead; offset++) {
         load(i + offset * direction);
-        if (offset <= 10) load(i - offset * direction);
+        if (offset <= behind) load(i - offset * direction);
       }
       const bitmap = cache.get(i);
       if (bitmap && displayed !== i && ctx) {
@@ -146,7 +151,7 @@ export function Watch360Viewer({ onViewChange }: { onViewChange?: (view: number)
       onFocus={event => { focused.current = event.currentTarget.matches(":focus-visible"); target.current = current.current; }}
       onBlur={() => { focused.current = false; target.current = current.current; }}
       onKeyDown={event => { if (event.key === "ArrowLeft" || event.key === "ArrowRight") { event.preventDefault(); focused.current = true; target.current += event.key === "ArrowLeft" ? 8 : -8; } }}>
-      {!ready && <img className={styles.poster} src={url(0)} alt="Blue dial wristwatch" draggable={false} />}
+      {!ready && <img className={styles.poster} src={url(0)} loading="lazy" decoding="async" alt="Blue dial wristwatch" draggable={false} />}
       <canvas ref={canvas} width={WIDTH} height={HEIGHT} className={styles.canvas} aria-hidden="true" />
     </div>
   );

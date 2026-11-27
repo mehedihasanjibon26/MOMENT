@@ -31,3 +31,6 @@ source-code.txt
 
 
 *.tsbuildinfo
+
+# Local Netlify folder
+.netlify

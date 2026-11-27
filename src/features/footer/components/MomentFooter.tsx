@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import type { CSSProperties } from "react";
 import { ArrowUp } from "lucide-react";
@@ -39,7 +39,7 @@ export function MomentFooter() {
       <div className={styles.inner}>
         <div className={styles.main}>
           <div className={styles.brand}>
-            <span className={styles.wordmark}>MOMENT<span className={styles.registered}>Â®</span></span>
+            <span className={styles.wordmark}>MOMENT<span className={styles.registered}>®</span></span>
             <span className={styles.tagline}>TIME. CRAFT. CHARACTER.</span>
           </div>
           <nav className={styles.nav} aria-label="Footer navigation">
@@ -52,7 +52,7 @@ export function MomentFooter() {
           </button>
         </div>
         <div className={styles.bottom}>
-          <span>Â© {new Date().getFullYear()} MOMENT</span>
+          <span>© {new Date().getFullYear()} MOMENT</span>
           <span className={styles.signature}>MADE FOR THE MOMENTS THAT MATTER.</span>
           <span>M / 001</span>
         </div>
